@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPS Doctor</title>
+<meta name="theme-color" content="#14202f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icone/icona-192.png">
+<link rel="apple-touch-icon" href="icone/icona-192.png">
+<script src="versione.js"></script>
+<style>
+:root{--navy:#14202f;--navy2:#1f3048;--navy3:#2b4161;--arancio:#e8772e;--avorio:#f4ede0;--grigio:#9aa7b8;--verde:#5cc46b}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--navy);color:var(--avorio);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:90px}
+header{display:flex;align-items:center;gap:12px;padding:18px 16px 8px;max-width:720px;margin:0 auto}
+header img{width:64px;height:64px}
+h1{margin:0;font-size:26px}
+.sotto{color:var(--arancio);font-size:14px}
+main{max-width:720px;margin:0 auto;padding:8px 16px}
+.card{background:var(--navy2);border-radius:16px;padding:16px;margin-bottom:12px}
+h2{color:var(--arancio);font-size:17px;margin:0 0 6px}
+.btn{display:block;text-align:center;min-height:54px;padding:15px 18px;border-radius:14px;background:var(--arancio);color:var(--navy);font-weight:700;font-size:18px;text-decoration:none;margin-bottom:10px}
+.btn.sec{background:var(--navy3);color:var(--avorio);font-size:15px}
+ol,ul{margin:6px 0;padding-left:22px}
+li{margin:4px 0}
+.nota{color:var(--grigio);font-size:13px}
+footer{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--grigio);font-size:13px;padding:12px}
+footer img{width:28px;height:28px}
+</style>
+</head>
+<body>
+<header>
+  <img src="icone/logo-lollo.webp" alt="Logo Oltre il Sentiero con Lollo">
+  <div><h1>GPS Doctor</h1><div class="sotto">Diagnosi · Ripara · A-GPS — app Android</div></div>
+</header>
+<main>
+  <section class="card">
+    <a class="btn" href="https://github.com/baudinolorenzo73/gps-doctor/releases/latest">📥 Scarica l'APK</a>
+    <a class="btn sec" href="https://github.com/baudinolorenzo73/gps-doctor/actions">⚙️ Stato della compilazione su GitHub</a>
+    <p class="nota">Nella pagina che si apre tocca il file <b>GPSDoctor-v…apk</b>, poi aprilo e consenti «Installa app sconosciute» al browser.</p>
+  </section>
+
+  <section class="card">
+    <h2>Cosa fa</h2>
+    <ul>
+      <li><b>Diagnosi</b>: ascolta i satelliti per un minuto e ti dice se il problema è il luogo (valle, bosco, pareti di roccia) o il telefono (dati A-GPS, impostazioni, orologio).</li>
+      <li><b>Apri GPSTest</b>: avvia l'app installata per confrontare i dati dei satelliti, anche senza rete.</li>
+      <li><b>Reimposta dati A-GPS</b>: richiede conferma prima di cancellare i dati precedenti. <b>Niente root.</b></li>
+      <li><b>Scarica A-GPS</b>: chiede ad Android di aggiornare i dati prima di partire, quando hai ancora campo.</li>
+      <li><b>Storico</b>: salva ogni prova con il punto sulla mappa, per confrontare le zone.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Come si usa</h2>
+    <ol>
+      <li>Vai all'aperto, con il cielo libero.</li>
+      <li>Apri <b>Diagnosi</b> → <b>Avvia</b> e tieni lo schermo acceso.</li>
+      <li>Prima di partire, se hai Internet, puoi chiedere l'aggiornamento dei dati A-GPS. Poi ripeti la diagnosi.</li>
+    </ol>
+    <p class="nota">Segnale: sopra 30 dB-Hz buono, 25-30 discreto, sotto 25 debole. Servono almeno 4 satelliti usati.</p>
+  </section>
+
+  <section class="card">
+    <h2>Requisiti</h2>
+    <p>Android 7.0 o successivo, con GPS. Funziona senza Google Play Services.</p>
+  </section>
+</main>
+<footer><img src="icone/logo-lollo.webp" alt="">by Lollo ®2026 · v<span class="num-versione"></span></footer>
+<script src="pwa.js"></script>
+</body>
+</html>

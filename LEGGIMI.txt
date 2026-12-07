@@ -1,0 +1,25 @@
+﻿GPS DOCTOR v1.1 - by Lollo (R)2026
+Diagnosi del GPS, riparazione e scarico dei dati A-GPS. Senza root.
+
+COMPILARE SU GITHUB (dal telefono)
+1. Pubblica lo ZIP con Pubblica nel repository  gps-doctor
+2. Attendi 3-5 minuti: GitHub compila da solo (scheda Actions)
+3. Apri https://baudinolorenzo73.github.io/gps-doctor/  e tocca "Scarica l'APK"
+4. Apri il file .apk e consenti "Installa app sconosciute"
+
+COMPILARE SUL PC WINDOWS
+1. Doppio clic su compila.bat
+2. Se Windows avvisa: "Ulteriori informazioni" -> "Esegui comunque"
+3. Scegli 1 (APK di prova) oppure 3 (APK firmato con la tua chiave)
+4. L'APK compare in questa cartella: GPSDoctor-v1.1-prova.apk
+IMPORTANTE: fai una copia della chiave (.jks) e della password.
+Senza la stessa chiave non potrai aggiornare l'app.
+
+USARE L'APP
+1. Vai all'aperto, con il cielo libero
+2. Diagnosi -> Avvia (tieni lo schermo acceso)
+3. Se dice "Ripara A-GPS": tocca il pulsante, poi ripeti la diagnosi
+
+NOVITA' v1.1: grafico del cielo, eta' della posizione, lati senza satelliti.
+
+Dettagli in README.md
