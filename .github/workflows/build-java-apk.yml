@@ -1,0 +1,69 @@
+name: Build Java APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Compila APK debug
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            if [ -f gradlew ]; then
+              test -f gradle/wrapper/gradle-wrapper.jar && test -f gradle/wrapper/gradle-wrapper.properties || { echo "Gradle Wrapper incompleto."; exit 1; }
+              bash ./gradlew :app:assembleDebug --no-daemon --stacktrace
+            else
+              gradle :app:assembleDebug --no-daemon --stacktrace
+            fi
+          } 2>&1 | tee "$RUNNER_TEMP/pubblica-java-build.log"
+      - name: Raccogli APK e impronte SHA-256
+        run: |
+          origine='app/build/outputs/apk'
+          [ -d "$origine" ] || { echo "Gradle non ha creato la cartella degli APK: $origine"; exit 1; }
+          destinazione="$RUNNER_TEMP/pubblica-java-apk"
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          firma="$(find "$sdk/build-tools" -type f -name apksigner 2>/dev/null | sort -V | tail -1)"
+          [ -n "$firma" ] || { echo "apksigner mancante: impossibile verificare la firma APK."; exit 1; }
+          prodotti=0
+          while IFS= read -r -d '' apk; do
+            python3 -c 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); sys.exit(1 if z.testzip() else 0)' "$apk"
+            "$firma" verify --verbose --print-certs "$apk"
+            relativo="${apk#"$origine"/}"
+            cartella="$destinazione/$(dirname "$relativo")"
+            nome="$(basename "$apk")"
+            mkdir -p "$cartella"
+            cp -- "$apk" "$cartella/$nome"
+            (cd "$cartella" && sha256sum -- "$nome" > "$nome.sha256")
+            prodotti=$((prodotti + 1))
+          done < <(find "$origine" -type f -name '*.apk' -print0)
+          [ "$prodotti" -gt 0 ] || { echo "Gradle ha terminato, ma non ha prodotto alcun file .apk."; exit 1; }
+          echo "APK pronti: $prodotti"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: java-android-debug-apk
+          path: ${{ runner.temp }}/pubblica-java-apk/
+          if-no-files-found: error
+      - name: Conserva log anche se la compilazione fallisce
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-build-log
+          path: ${{ runner.temp }}/pubblica-java-build.log
+          if-no-files-found: warn
+          retention-days: 7
